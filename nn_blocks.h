@@ -1,0 +1,3 @@
+struct DenseLayer {};
+
+struct NeuralNetwork {};
