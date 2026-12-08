@@ -26,12 +26,14 @@ src/
 
 ## Data
 
-Place the CSV files in `data/`:
+By default the CSV files are read from `data/`:
 
 ```
 data/fashion_mnist_{train,test}_vectors.csv   one sample per line, comma-separated integers
 data/fashion_mnist_{train,test}_labels.csv    one class index per line
 ```
+
+Test labels are only used by the evaluator, not by the program.
 
 ## Run
 
@@ -39,11 +41,27 @@ data/fashion_mnist_{train,test}_labels.csv    one class index per line
 ./run.sh
 ```
 
-Compiles with `-O3 -march=native -DNDEBUG`, trains, prints validation loss and accuracy per epoch, and writes `train_predictions.csv` and `test_predictions.csv` to the project root. To check accuracy:
+Compiles with `-O3 -march=native -DNDEBUG`, trains, prints validation loss and accuracy per epoch, and writes `train_predictions.csv` `test_predictions.csv` to the project root. To check accuracy: 
 
 ```bash
 python3 evaluator/evaluate.py test_predictions.csv data/fashion_mnist_test_labels.csv
 ```
+
+### Options
+
+```bash
+./network [--train-predictions] [--test-predictions]
+          [--X-train-path PATH] [--y-train-path PATH] [--X-test-path PATH]
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `--train-predictions` | off | write predictions for the whole train set to `train_predictions.csv` |
+| `--test-predictions` | off | write predictions for the test set to `test_predictions.csv` |
+| `--X-train-path` | `data/fashion_mnist_train_vectors.csv` | train features |
+| `--y-train-path` | `data/fashion_mnist_train_labels.csv` | train labels |
+| `--X-test-path` | `data/fashion_mnist_test_vectors.csv` | test features |
+
 
 ## Hyperparameters
 

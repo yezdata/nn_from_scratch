@@ -16,4 +16,4 @@ echo "#################"
 echo "     RUNNING     "
 echo "#################"
 
-./network
+./network --train-predictions --test-predictions
